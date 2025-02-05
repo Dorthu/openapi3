@@ -370,6 +370,12 @@ class Operation(ObjectBase):
 
         expected_media = expected_response.content.get(content_type, None)
 
+        # If raw_response is True, return the raw text or json based on content type
+        if raw_response:
+            if "application/json" in content_type:
+                return result.json()
+            return result.text
+
         if expected_media is None and "/" in content_type:
             # accept media type ranges in the spec. the most specific matching
             # type should always be chosen, but if we do not have a match here
