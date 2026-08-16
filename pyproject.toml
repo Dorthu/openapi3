@@ -30,10 +30,10 @@ dependencies = ["PyYAML", "requests"]
 [project.optional-dependencies]
 test = [
     "pytest",
-    "pytest-asyncio==0.16",
-    "uvloop==0.17.0",
-    "hypercorn==0.14.3",
-    "pydantic==1.10.2",
+    "pytest-asyncio==0.21.2",
+    "uvloop==0.22.1",
+    "hypercorn==0.18.0",
+    "pydantic==1.10.26",
     "fastapi==0.76.0",
 ]
 
@@ -50,6 +50,7 @@ line-length = 120
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto"
 
 [tool.pylint."messages control"]
 disable = ["all"]
