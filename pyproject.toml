@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openapi3"
+version = "1.8.2"
+description = "Client and Validator of OpenAPI 3 Specifications"
+readme = "README.rst"
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "dorthu" }]
+keywords = ["openapi", "openapi3", "swagger", "api", "client", "validator"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = ["PyYAML", "requests"]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+    "pytest-asyncio==0.21.2",
+    "uvloop==0.22.1",
+    "hypercorn==0.18.0",
+    "pydantic==1.10.26",
+    "fastapi==0.76.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/dorthu/openapi3"
+Repository = "https://github.com/dorthu/openapi3"
+Issues = "https://github.com/dorthu/openapi3/issues"
+
+[tool.setuptools]
+packages = ["openapi3"]
+
+[tool.black]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.pylint."messages control"]
+disable = ["all"]
+enable = ["E"]
+
+[tool.pylint.format]
+max-line-length = 120

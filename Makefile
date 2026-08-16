@@ -1,16 +1,15 @@
 PYTHON ?= python3
 
-@PHONEY: clean
+.DEFAULT_GOAL := build
+
+.PHONY: clean
 clean:
-	mkdir -p dist
-	rm dist/*
+	rm -rf dist
 
-@PHONEY: build
+.PHONY: build
 build: clean
-	$(PYTHON) setup.py sdist
-	$(PYTHON) setup.py bdist_wheel --universal
+	$(PYTHON) -m build
 
-
-@PHONEY: release
+.PHONY: release
 release: build
 	twine upload dist/*
