@@ -2,14 +2,11 @@ PYTHON ?= python3
 
 .PHONY: clean
 clean:
-	mkdir -p dist
-	rm dist/*
+	rm -rf dist
 
 .PHONY: build
 build: clean
-	$(PYTHON) setup.py sdist
-	$(PYTHON) setup.py bdist_wheel --universal
-
+	$(PYTHON) -m build
 
 .PHONY: release
 release: build
