@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openapi3"
+version = "1.8.2"
+description = "Client and Validator of OpenAPI 3 Specifications"
+readme = "README.rst"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "dorthu" }]
+keywords = ["openapi", "openapi3", "swagger", "api", "client", "validator"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = ["PyYAML", "requests"]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+    "pytest-asyncio==0.16",
+    "uvloop==0.17.0",
+    "hypercorn==0.14.3",
+    "pydantic==1.10.2",
+    "fastapi==0.76.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/dorthu/openapi3"
+Repository = "https://github.com/dorthu/openapi3"
+Issues = "https://github.com/dorthu/openapi3/issues"
+
+[tool.setuptools]
+packages = ["openapi3"]
