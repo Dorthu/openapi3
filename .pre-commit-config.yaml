@@ -1,14 +1,14 @@
 repos:
   - repo: https://github.com/hadialqattan/pycln
-    rev: v0.0.4 # Possible releases: https://github.com/hadialqattan/pycln/releases
+    rev: v2.6.0 # Possible releases: https://github.com/hadialqattan/pycln/releases
     hooks:
       - id: pycln
   - repo: 'https://github.com/psf/black'
-    rev: 21.6b0
+    rev: 26.5.1
     hooks:
       - id: black
   - repo: 'https://github.com/pre-commit/pre-commit-hooks'
-    rev: v4.0.1
+    rev: v6.0.0
     hooks:
       - id: end-of-file-fixer
         exclude: '^docs/[^/]*\.svg$'
@@ -22,18 +22,16 @@ repos:
       - id: check-xml
       - id: check-executables-have-shebangs
       - id: check-toml
-      - id: check-xml
       - id: check-yaml
       - id: debug-statements
       - id: check-added-large-files
       - id: check-symlinks
-      - id: debug-statements
       - id: detect-aws-credentials
         args:
           - '--allow-missing-credentials'
       - id: detect-private-key
-  - repo: 'https://gitlab.com/pycqa/flake8'
-    rev: 3.9.2
+  - repo: 'https://github.com/PyCQA/flake8'
+    rev: 7.3.0
     hooks:
       - id: flake8
         args:
