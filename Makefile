@@ -1,5 +1,7 @@
 PYTHON ?= python3
 
+.DEFAULT_GOAL := build
+
 .PHONY: clean
 clean:
 	rm -rf dist
