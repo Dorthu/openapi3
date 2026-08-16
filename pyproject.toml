@@ -38,3 +38,6 @@ Issues = "https://github.com/dorthu/openapi3/issues"
 
 [tool.setuptools]
 packages = ["openapi3"]
+
+[tool.black]
+line-length = 120
