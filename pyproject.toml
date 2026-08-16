@@ -44,3 +44,10 @@ line-length = 120
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.pylint."messages control"]
+disable = ["all"]
+enable = ["E"]
+
+[tool.pylint.format]
+max-line-length = 120
